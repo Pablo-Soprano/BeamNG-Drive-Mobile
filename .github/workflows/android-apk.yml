@@ -1,1 +1,39 @@
 
+name: Android APK Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build REAL DRIVE MOBILE
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Download car model
+        run: |
+          mkdir -p assets/cars
+          curl -L "https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922" -o assets/cars/realistic_modern_sedan.glb
+
+      - name: Import Godot project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Android APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/REAL-DRIVE-MOBILE.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: REAL-DRIVE-MOBILE-APK
+          path: build/REAL-DRIVE-MOBILE.apk
+          
