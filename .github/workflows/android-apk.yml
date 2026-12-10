@@ -63,7 +63,8 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<EOF
+          cat > "$HOME/.config/godot/editor_settings-4.4.tre <<EOF
+          
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -73,7 +74,11 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           EOF
-
+          
+          echo "CHECKING GODOT ANDROID TEMPLATE"
+          ls -lah "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+          find /tmp/godot_templates -type f \( -name "android_source.zip" -o -name "android_debug.apk" \) -print
+          
       - name: Import Godot project
         run: |
           godot --headless --editor --path . --quit
