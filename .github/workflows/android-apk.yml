@@ -18,11 +18,14 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v7
 
+      
       - name: Download car model
         run: |
+          apt-get update
+          apt-get install -y curl
           mkdir -p assets/cars
-          curl -L "https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922" -o assets/cars/realistic_modern_sedan.glb
-
+          curl -fL "https://cdn.mint.gg/owned-artifacts/a60a5a2cef62fb81063937cdadca51d8dce06bd6f2336c466f22bbfd9282a922" -o assets/cars/realistic_modern_sedan.glb
+          
       - name: Import Godot project
         run: godot --headless --editor --path . --quit
 
